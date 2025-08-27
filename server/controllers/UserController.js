@@ -4,7 +4,7 @@ import userModel from "../models/userModel.js"
 
 
 // API controller function to manage clerk user with database
-//http://localhost:4000/api/user/webhooks
+// http://localhost:4000/api/user/webhooks
 
 
 const clerkWebhooks = async (req,res) => {
@@ -22,6 +22,7 @@ const clerkWebhooks = async (req,res) => {
 
         const {data,type} = req.body
        switch (type) {
+        
         case "user.created":{
 
             const userData = {

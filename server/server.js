@@ -8,11 +8,12 @@ import userRouter from './routes/userRoutes.js'
 
 const PORT = process.env.PORT || 4000
 const app = express()
+await connectDB()
 
 // initialize middleware`
 app.use(express.json())
 app.use(cors())
-await connectDB()
+
 
 // API routes
 app.get('/',(req,res)=>res.send("API Working"))

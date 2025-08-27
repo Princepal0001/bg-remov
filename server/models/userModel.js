@@ -1,4 +1,4 @@
-import mongoose, { Types } from "mongoose";
+import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
 
@@ -26,8 +26,6 @@ const userSchema = new mongoose.Schema({
             type : Number,
             default: 5
         },
-
-
 
 })
 
