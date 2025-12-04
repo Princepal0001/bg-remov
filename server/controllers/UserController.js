@@ -9,7 +9,7 @@ import userModel from "../models/userModel.js"
 
 const clerkWebhooks = async (req,res) => {
 
-        // create a Six  instance with clerk webhook secret
+        // create a Svix  instance with clerk webhook secret
      
     try {
 
@@ -28,27 +28,29 @@ const clerkWebhooks = async (req,res) => {
             const userData = {
                     clerkId : data.id,
                     email:data.email_addresses[0].email_address,
-                    photo:data.image_url,
                     firstName: data.first_name,
-                    lastName:  data.last_name
+                    lastName:  data.last_name,
+                    photo:data.image_url
             }
             await userModel.create(userData)
             res.json({})
             break;
+
         }
 
         case "user.updated":{
 
              const userData = {
                     email:data.email_addresses[0].email_address,
-                    photo:data.image_url,
                     firstName: data.first_name,
-                    lastName:  data.last_name
+                    lastName:  data.last_name,
+                    photo:data.image_url
             }
             await userModel.findOneAndUpdate({clerkId:data.id},userData)
             res.json({})
             break;
         }
+         
         case "user.deleted":{
              await userModel.findOneAndDelete({clerkId:data.id})
              res.json({})
