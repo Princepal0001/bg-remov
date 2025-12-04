@@ -9,7 +9,7 @@ import userModel from "../models/userModel.js"
 
 const clerkWebhooks = async (req,res) => {
 
-        // create a Svix  instance with clerk webhook secret
+        // create a Six  instance with clerk webhook secret
      
     try {
 
